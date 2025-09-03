@@ -1,0 +1,303 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+html{
+    box-sizing: border-box;
+}
+*,*::after,*::before{
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', sans-serif;
+}
+:root {
+
+    --text-color: #FFFFFF;
+    
+    --icon-color: #ACACBE;
+    
+    --icon-hover-bg: #5b5e71;
+    
+    --placeholder-color: #cccccc;
+    
+    --outgoing-chat-bg: #343541;
+    
+    --incoming-chat-bg: #444654;
+    
+    --outgoing-chat-border: #343541;
+    
+    --incoming-chat-border: #444654;
+    
+}
+.light-mode {
+    --text-color: #343541;
+    --icon-color: #a9a9bc;
+    --icon-hover-bg: #f1f1f3;
+    --placeholder-color: #9f9f9f;
+    --outgoing-chat-bg: #FFFFFF;
+    --incoming-chat-bg: #F7F7F8;
+    --outgoing-chat-border: #FFFFFF;
+    --incoming-chat-border: #D9D9E3;
+}
+
+
+body{
+    width: 100%;
+    height: 750px;
+    display: flex;
+    background: var(--outgoing-chat-bg);
+    flex-direction: column;
+    justify-content: end;
+    align-items: center;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.css1{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+.css2{
+    width: 100%;
+    height: 100vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+}
+:where(.chat-container,.input-bar)::-webkit-scrollbar{
+    width: 6px;
+}
+:where(.chat-container,.input-bar)::-webkit-scrollbar-track{
+    background: var(--incoming-chat-bg);
+    border-radius: 25px;
+}
+:where(.chat-container,.input-bar)::-webkit-scrollbar-thumb{
+    background: var(--icon-color);
+    border-radius: 25px;
+}
+.prompt-box{
+    width: 100%;
+    height: 70px;
+    border-top: 1px solid var(--incoming-chat-border);
+    display: flex;
+    justify-content: center;
+    /* align-items: center; */
+    gap: 1rem;
+    padding-top: 20px;
+}
+
+.begining-container{
+    width: 100%;
+    height: 350px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-color);
+}
+
+.name{
+    font-size: 100px;
+}
+
+.discription{
+    font-size: 20px;
+    text-align: center;
+}
+
+.input-bar{
+    width: 100%;
+    height: 45px;
+    font-size: 18px;
+    border: none;
+    resize: none;
+    border-radius: 5px;
+    background: var(--incoming-chat-bg);
+    color: var(--text-color);
+    outline: 1px solid var(--incoming-chat-border);
+    padding: 15px 45px 15px 15px;  /*right padding is 45 so text doesnot overlap btn*/
+    overflow-wrap: break-word;
+    overflow-y: auto;
+    line-height: 1.5;
+}
+
+.input-bar::placeholder{
+    color: var(--placeholder-color);
+    opacity: 0.7;
+}
+.textarea{
+    width: 50%;
+    height: 45px;
+    position: relative;
+}
+#send{
+    width: 45px;
+    height: 45px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;  
+    background: transparent;
+    color: var(--icon-color); 
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    visibility: hidden;
+    transition: visibility 0.2s ease;
+}
+#send:hover,#delete:hover,#theme:hover{
+    background-color: var(--icon-hover-bg);
+}
+.textarea:focus-within #send{
+    visibility: visible;
+}
+#theme{
+    width: 45px;
+    height: 45px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    background: var(--incoming-chat-bg);
+    color: var(--icon-color);
+    transition: all 0.3s ease;
+}
+
+#delete{
+    width: 45px;
+    height: 45px;
+    border-radius: 5px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;  
+    background: var(--incoming-chat-bg);
+    color: var(--icon-color); 
+}
+#theme:active{
+    transform: scale(0.98);
+}
+#send:active{
+    transform: scale(0.98);
+}
+#delete:active{
+    transform: scale(0.98);
+}
+
+
+.outgoing-msg{
+    width: 100%;
+    padding: 40px 10px;
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    text-align: justify;
+    background: var(--outgoing-chat-bg);
+    color: var(--text-color);
+    gap: 1rem;
+}
+.incoming-msg{
+    width: 100%;
+    padding: 40px 10px;
+    display: flex;
+    justify-content: start;
+    align-items: start;
+    text-align: justify;
+    background: var(--incoming-chat-bg);
+    color: var(--text-color);
+    gap: 1rem;
+    position: relative;
+}
+#clipboard{
+    position: absolute;
+    right: 48px;
+    visibility: hidden;
+    color: var(--icon-color);
+    top: 42px;
+    cursor: pointer;
+}
+.incoming-msg:hover #clipboard{
+    visibility: visible;
+}
+
+.profile-img-container{
+    width: 45px;
+    height: 45px;
+    
+    object-fit: contain;
+}
+.profile-img{
+    width: 100%;
+    height: 100%;
+}
+.msg{
+    width: 88%;
+    overflow-wrap: break-word;
+    text-align: justify;
+}
+.msg p{
+    text-align: justify;
+}
+
+#loader4{
+    margin: auto 1px;
+    display: flex;
+    justify-content: center;
+    align-items: start;
+    gap: 4px;
+    margin-top: 10px;
+}
+#circle1,#circle2,#circle3{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--icon-color);
+}
+#circle1{
+    animation-name: toAndfro;
+    animation-timing-function: linear;
+    animation-duration: 0.5s;
+    animation-delay: 0;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#circle2{
+    animation-name: toAndfro;
+    animation-timing-function: linear;
+    animation-duration: 0.5s;
+    animation-delay: 0.2s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+#circle3{
+    animation-name: toAndfro;
+    animation-timing-function: linear;
+    animation-duration: 0.5s;
+    animation-delay: 0.5s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+
+@keyframes toAndfro {
+    from{
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+    to{
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+
+}
